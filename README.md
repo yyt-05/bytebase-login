@@ -1,6 +1,12 @@
 # Bytebase Login Page
 
-一个美观的登录页面，集成了 GitHub OAuth 认证功能。
+本仓库 [yyt-05/bytebase-login](https://github.com/yyt-05/bytebase-login) 是一个基于 React、TypeScript 和 Vite 的 Bytebase 风格登录页面示例，集成了 GitHub OAuth 登录流程和用户信息展示。
+
+## 项目定位与范围
+
+- 本项目是独立的登录页面示例，不是完整的 Bytebase 数据库管理产品，也不包含 Bytebase Hub 的业务功能。
+- `src/components/LoginPage.tsx` 实现登录界面，`src/services/githubAuth.ts` 负责 GitHub 认证，`src/App.tsx` 根据登录状态切换登录页和用户信息页。
+- GitHub 登录需要配置 OAuth 应用及对应的回调服务；页面上的 Google、Microsoft 和邮箱登录目前仅为界面占位，尚未实现认证逻辑。
 
 ## ✨ 功能特性
 
@@ -12,7 +18,7 @@
 
 ## 🛠️ 技术栈
 
-- **前端框架**: React 18 + TypeScript
+- **前端框架**: React 19 + TypeScript
 - **构建工具**: Vite
 - **样式**: CSS3 + Flexbox
 - **认证**: GitHub OAuth 2.0
@@ -21,17 +27,22 @@
 
 ## 🚀 快速开始
 
+### 环境要求
+
+- Node.js 20（与 `package.json` 中的 `engines` 配置一致）
+- npm
+
 ### 本地开发
 
 1. 克隆项目
 ```bash
-git clone https://github.com/你的用户名/bytebase-login.git
+git clone https://github.com/yyt-05/bytebase-login.git
 cd bytebase-login
 ```
 
-2. 安装依赖
+2. 按锁文件安装依赖，保持本地与 CI 的依赖版本一致
 ```bash
-npm install
+npm ci
 ```
 
 3. 配置环境变量
@@ -98,6 +109,18 @@ bytebase-login/
 
 ## 🔧 开发指南
 
+### 本地检查
+
+提交更改前，运行以下命令检查代码规范和生产构建：
+
+```bash
+npm run lint
+npm run build
+```
+
+`npm run build` 会先执行 TypeScript 项目构建检查，再由 Vite 生成 `dist/` 目录。
+`npm run preview` 可用于预览构建产物，不用于生产环境部署。
+
 ### 添加新功能
 
 1. 在 `src/components/` 中创建新组件
@@ -139,7 +162,7 @@ bytebase-login/
 
 如果你有任何问题或建议，请通过以下方式联系：
 
-- 创建 [Issue](https://github.com/你的用户名/bytebase-login/issues)
+- 创建 [Issue](https://github.com/yyt-05/bytebase-login/issues)
 - 发送邮件到：你的邮箱@example.com
 
 ---
