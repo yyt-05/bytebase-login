@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { code, state } = req.query;
+    const { code } = req.query;
 
     // 验证必需参数
     if (!code) {
@@ -74,16 +74,25 @@ export default async function handler(req, res) {
       });
     }
 
-    // 获取用户邮箱
-    const emailResponse = await fetch('https://api.github.com/user/emails', {
-      headers: {
-        'Authorization': `Bearer ${tokenData.access_token}`,
-        'Accept': 'application/vnd.github.v3+json',
-      },
-    });
+    // 邮箱信息是可选的；查询失败不应阻断已成功的身份认证。
+    let primaryEmail = userData.email;
+    try {
+      const emailResponse = await fetch('https://api.github.com/user/emails', {
+        headers: {
+          'Authorization': `Bearer ${tokenData.access_token}`,
+          'Accept': 'application/vnd.github.v3+json',
+        },
+      });
 
-    const emailData = await emailResponse.json();
-    const primaryEmail = emailData.find(email => email.primary)?.email || userData.email;
+      if (emailResponse.ok) {
+        const emailData = await emailResponse.json();
+        if (Array.isArray(emailData)) {
+          primaryEmail = emailData.find(email => email?.primary)?.email || primaryEmail;
+        }
+      }
+    } catch {
+      // 保留公开邮箱（可能为 null），继续返回认证结果。
+    }
 
     // 返回成功响应
     return res.status(200).json({
