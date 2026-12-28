@@ -1,6 +1,12 @@
 # Bytebase Login Page
 
-一个美观的登录页面，集成了 GitHub OAuth 认证功能。
+本仓库 [yyt-05/bytebase-login](https://github.com/yyt-05/bytebase-login) 是一个基于 React、TypeScript 和 Vite 的 Bytebase 风格登录页面示例，集成了 GitHub OAuth 登录流程和用户信息展示。
+
+## 项目定位与范围
+
+- 本项目是独立的登录页面示例，不是完整的 Bytebase 数据库管理产品，也不包含 Bytebase Hub 的业务功能。
+- `src/components/LoginPage.tsx` 实现登录界面，`src/services/githubAuth.ts` 负责 GitHub 认证，`src/App.tsx` 根据登录状态切换登录页和用户信息页。
+- GitHub 登录需要配置 OAuth 应用及对应的回调服务；页面上的 Google、Microsoft 和邮箱登录目前仅为界面占位，尚未实现认证逻辑。
 
 ## ✨ 功能特性
 
