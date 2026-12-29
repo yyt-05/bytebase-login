@@ -19,11 +19,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { code, state } = req.query;
+    const { code, state } = req.query ?? {};
 
-    // 验证必需参数
-    if (!code) {
+    // 验证授权码：必须是非空字符串，拒绝重复查询参数产生的数组
+    if (code === undefined || code === null || code === '') {
       return res.status(400).json({ error: 'Missing authorization code' });
+    }
+    if (typeof code !== 'string' || !code.trim()) {
+      return res.status(400).json({ error: 'Invalid authorization code' });
     }
 
     // GitHub OAuth配置
