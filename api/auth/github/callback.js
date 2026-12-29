@@ -19,7 +19,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { code, state } = req.query;
+    const { code } = req.query;
 
     // 验证必需参数
     if (!code) {
@@ -50,7 +50,8 @@ export default async function handler(req, res) {
 
     const tokenData = await tokenResponse.json();
 
-    if (tokenData.error) {
+    if (!tokenResponse.ok || tokenData.error ||
+        typeof tokenData.access_token !== 'string' || !tokenData.access_token.trim()) {
       return res.status(400).json({ 
         error: 'OAuth token exchange failed', 
         details: tokenData.error_description 
